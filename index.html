@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZK Tech — م. زياد خالد فؤاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0C10;
+    --surface: #14171D;
+    --surface-2: #1B1F27;
+    --gold: #E8A33D;
+    --teal: #3FCBB0;
+    --text: #ECEDEE;
+    --muted: #8B92A0;
+    --line: #262B34;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter','Cairo',sans-serif;
+    overflow-x:hidden;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  h1,h2,h3{font-family:'Space Grotesk','Cairo',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- circuit background ---------- */
+  .circuit-bg{
+    position:fixed;inset:0;z-index:0;opacity:.35;
+    pointer-events:none;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 6%;
+    background:rgba(10,12,16,.7);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-weight:700;font-size:1.05rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px;}
+  .logo span{color:var(--gold);}
+  .logo img{height:34px;width:34px;object-fit:contain;border-radius:6px;}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:.88rem;color:var(--muted);}
+  nav ul a:hover{color:var(--text);}
+  nav ul{display:none;}
+  @media(min-width:760px){nav ul{display:flex;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;z-index:1;
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:0 6%;
+  }
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(2.4rem,7vw,5.2rem);
+    line-height:1.05;font-weight:700;
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--gold);
+  }
+  .hero p.role{
+    margin-top:18px;font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);
+    max-width:46ch;
+  }
+  .hero .ctas{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px;border-radius:8px;font-size:.92rem;font-weight:600;
+    border:1px solid var(--line);transition:.25s;
+  }
+  .btn.primary{background:var(--gold);color:#0A0C10;border-color:var(--gold);}
+  .btn.primary:hover{background:#f0b75c;}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  .scroll-hint{
+    position:absolute;bottom:30px;right:6%;
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+    writing-mode:vertical-rl;
+  }
+
+  /* ---------- sections ---------- */
+  section{position:relative;z-index:1;padding:110px 6%;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:54px;max-width:60ch;}
+  .section-head .eyebrow{margin-bottom:12px;}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;}
+  .section-head p{margin-top:14px;color:var(--muted);font-size:1.02rem;line-height:1.7;}
+
+  /* about */
+  .about-grid{display:grid;gap:40px;}
+  @media(min-width:860px){.about-grid{grid-template-columns:.85fr 1.05fr .9fr;align-items:start;}}
+  .about-photo{
+    border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:3/4;position:relative;
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05);}
+  .about-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,12,16,0) 60%,rgba(10,12,16,.55) 100%);
+  }
+  .about-text p{color:var(--muted);font-size:1.05rem;line-height:1.85;margin-bottom:16px;}
+  .about-text strong{color:var(--text);}
+  .id-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:28px;font-family:'JetBrains Mono',monospace;font-size:.85rem;
+  }
+  .id-card .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .id-card .row:last-child{border-bottom:none;}
+  .id-card .row span:first-child{color:var(--muted);}
+  .id-card .row span:last-child{color:var(--teal);text-align:left;}
+
+  /* skills - signature stacked domains connected by a circuit trace */
+  .skills-wrap{position:relative;}
+  .trace-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .domains{
+    position:relative;display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  }
+  .domain{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:26px;position:relative;transition:.3s;
+  }
+  .domain:hover{border-color:var(--gold);transform:translateY(-4px);}
+  .domain .node{
+    width:10px;height:10px;border-radius:50%;background:var(--gold);
+    position:absolute;top:-6px;right:24px;
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  .domain h3{font-size:1.08rem;margin-bottom:10px;}
+  .domain ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .domain li{
+    font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--teal);
+    background:rgba(63,203,176,.08);border:1px solid rgba(63,203,176,.25);
+    padding:5px 10px;border-radius:6px;
+  }
+  .domain p{color:var(--muted);font-size:.92rem;line-height:1.6;}
+
+  /* lab / projects placeholder */
+  .lab{
+    background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+    padding:50px;text-align:center;
+  }
+  .lab .eyebrow{justify-content:center;display:flex;}
+  .lab h3{font-size:1.4rem;margin:14px 0 10px;}
+  .lab p{color:var(--muted);max-width:50ch;margin:0 auto;line-height:1.7;}
+
+  /* certifications */
+  .cert-box{
+    display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px;
+  }
+  .cert-box p{color:var(--muted);max-width:48ch;line-height:1.7;}
+
+  /* contact */
+  .contact-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .contact-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:24px;display:flex;flex-direction:column;gap:8px;transition:.25s;
+  }
+  .contact-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+  .contact-card .eyebrow{color:var(--teal);}
+  .contact-card span.val{font-family:'JetBrains Mono',monospace;font-size:.86rem;color:var(--text);word-break:break-word;}
+
+  footer{
+    position:relative;z-index:1;padding:30px 6%;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;
+    font-family:'JetBrains Mono',monospace;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="circuit-bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 0H60V60" fill="none" stroke="#262B34" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#grid)"/>
+  <g stroke="#E8A33D" stroke-width="2" fill="none" opacity=".5">
+    <path d="M100,150 H300 V300 H500" />
+    <path d="M700,80 V250 H900">
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M150,700 H400 V850 H650" >
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g fill="#E8A33D">
+    <circle cx="300" cy="300" r="4"/>
+    <circle cx="500" cy="300" r="4"/>
+    <circle cx="700" cy="250" r="4"/>
+    <circle cx="400" cy="850" r="4"/>
+  </g>
+</svg>
+
+<nav>
+  <div class="logo"><img src="zk-logo-icon.png" alt="ZK Tech logo">ZK <span>Tech</span></div>
+  <ul>
+    <li><a href="#about">نبذة</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#lab">المعمل</a></li>
+    <li><a href="#certs">الشهادات</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <img src="zk-logo-icon.png" alt="ZK Tech" style="width:64px;height:64px;object-fit:contain;margin-bottom:22px;border-radius:10px;">
+  <div class="eyebrow">ZK TECH — AI &amp; ENGINEERING</div>
+  <h1>المهندس زياد خالد فؤاد، <em>بيبني الأنظمة الذكية.</em></h1>
+  <p class="role">مهندس ذكاء اصطناعي ومبرمج، بربط بين الداتا والأتمتة وتجربة المستخدم — من نماذج الـ AI لحد إنترنت الأشياء والتسويق الرقمي.</p>
+  <div class="ctas">
+    <a href="#contact" class="btn primary">اتكلم معايا</a>
+    <a href="#skills" class="btn ghost">شوف مهاراتي</a>
+  </div>
+  <div class="scroll-hint">SCROLL ↓</div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">عن زياد</div>
+    <h2>نبذة عني</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="ziad-photo.png" alt="المهندس زياد خالد فؤاد">
+    </div>
+    <div class="about-text">
+      <p><strong>المهندس زياد خالد فؤاد</strong> — مهندس ذكاء اصطناعي ومبرمج، شغوف بتحويل الداتا والأفكار التقنية لحلول عملية بتخدم الناس والبيزنس.</p>
+      <p>بستمر في التعلم وتطوير مهاراتي من خلال كورسات معتمدة في تحليل الداتا، الذكاء الاصطناعي، إنترنت الأشياء، والتسويق الرقمي، عشان أقدر أقدّم شغل متكامل من الفكرة لحد التنفيذ.</p>
+      <p>تحت براند <strong>ZK Tech</strong>، هدفي إني أبني حلول ذكية وأكون نقطة وصل بين التقنية والنتائج الحقيقية.</p>
+    </div>
+    <div class="id-card">
+      <div class="row"><span>الاسم</span><span>Ziad Khaled Foaad</span></div>
+      <div class="row"><span>البراند</span><span>ZK Tech</span></div>
+      <div class="row"><span>الدور</span><span>AI Engineer / Developer</span></div>
+      <div class="row"><span>الحالة</span><span>Available</span></div>
+      <div class="row"><span>المقر</span><span>Egypt</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="eyebrow">المهارات</div>
+    <h2>مجالات الخبرة</h2>
+    <p>أربع دوائر شغل بتكمّل بعض — كل واحدة منهم اتبنت من كورسات وشهادات معتمدة.</p>
+  </div>
+  <div class="domains">
+    <div class="domain">
+      <span class="node"></span>
+      <h3>الذكاء الاصطناعي والداتا</h3>
+      <p>بناء وتحليل النماذج، وفهم سلوك الداتا لاتخاذ قرارات أدق.</p>
+      <ul>
+        <li>AI Engineering</li>
+        <li>Data Science &amp; Analytics</li>
+        <li>Data Management</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <span class="node"></span>
+      <h3>التسويق والنمو الرقمي</h3>
+      <p>إدارة حملات وبيع منتجات أونلاين بفهم للداتا والجمهور.</p>
+      <ul>
+        <li>Media Buying</li>
+        <li>Selling Online</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <span class="node"></span>
+      <h3>الويب والسوشيال ميديا</h3>
+      <p>تصميم وتنفيذ مواقع وحضور رقمي متكامل على السوشيال ميديا.</p>
+      <ul>
+        <li>Web Design</li>
+        <li>Full-Service Social Media</li>
+      </ul>
+    </div>
+    <div class="domain">
+      <span class="node"></span>
+      <h3>إنترنت الأشياء (IoT)</h3>
+      <p>ربط الأجهزة الذكية بالأنظمة البرمجية لحلول تلقائية وذكية.</p>
+      <ul>
+        <li>IoT Systems</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="section-head">
+    <div class="eyebrow">المعمل</div>
+    <h2>المشاريع</h2>
+  </div>
+  <div class="lab">
+    <div class="eyebrow">قيد التحضير</div>
+    <h3>المشاريع جاية قريب 🔧</h3>
+    <p>دلوقتي بركّز على بناء مشاريع حقيقية تطبّق مهاراتي في الذكاء الاصطناعي والبرمجة. تابعوني عشان تكونوا أول من يشوفها.</p>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="section-head">
+    <div class="eyebrow">الشهادات</div>
+    <h2>كورسات وشهادات معتمدة</h2>
+  </div>
+  <div class="cert-box">
+    <p>مجموعة الشهادات والكورسات المعتمدة اللي حصلت عليها في الذكاء الاصطناعي، تحليل الداتا، والتسويق الرقمي متاحة بالكامل للمراجعة.</p>
+    <a href="https://drive.google.com/drive/folders/1B__AuKtiGbh51GGOG5B4Uf3XUY3Fohi9" target="_blank" class="btn primary">شوف الشهادات</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <div class="eyebrow">تواصل معايا</div>
+    <h2>يلا نبني حاجة مع بعض</h2>
+  </div>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://wa.me/201044887832" target="_blank">
+      <span class="eyebrow">WhatsApp</span>
+      <span class="val">+20 104 488 7832</span>
+    </a>
+    <a class="contact-card" href="https://www.linkedin.com/in/ziad-khaled-" target="_blank">
+      <span class="eyebrow">LinkedIn</span>
+      <span class="val">ziad-khaled-</span>
+    </a>
+    <a class="contact-card" href="https://www.instagram.com/eng_ziad_khaledd" target="_blank">
+      <span class="eyebrow">Instagram</span>
+      <span class="val">@eng_ziad_khaledd</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 ZK Tech — Ziad Khaled Foaad</div>
+  <div class="eyebrow" style="color:var(--muted)">تصميم وتطوير: زياد خالد — ZK Tech</div>
+</footer>
+
+</body>
+</html>
